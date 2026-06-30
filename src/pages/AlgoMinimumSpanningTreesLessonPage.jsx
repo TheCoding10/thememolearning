@@ -88,7 +88,7 @@ const SLIDES = [
     type: 'fillblank',
     title: 'Your Turn! ✏️',
     instruction: "Kruskal's checks whether two vertices already share the same find() result - exactly equivalent to asking whether adding that edge would create a __________, which is why it gets skipped if so.",
-    codeParts: ["// Same find() result means adding the edge would create a __________:\n\nfunction kruskal(graph) {\n    const edges = [...graph.edges()].sort((a, b) => a.weight - b.weight);\n    const uf = new UnionFind(graph.vertices());\n    const mst = [];\n    for (const { u, v, weight } of edges) {\n        if (uf.find(u) !== uf.find(v)) {     // DIFFERENT sets - safe, no ", " risk\n            uf.union(u, v);\n            mst.push({ u, v, weight });\n        }\n        // SAME set already -> adding this edge WOULD create a ", '\n    }\n    return mst;\n}\n\n// Checking "already connected?" IS checking "would this create a ', "?" - the same question."],
+    codeParts: ["// Same find() result means adding the edge would create a __________:\n\nfunction kruskal(graph) {\n    const edges = [...graph.edges()].sort((a, b) => a.weight - b.weight);\n    const uf = new UnionFind(graph.vertices());\n    const mst = [];\n    for (const { u, v, weight } of edges) {\n        if (uf.find(u) !== uf.find(v)) {     // DIFFERENT sets - safe, no ", " risk\n            uf.union(u, v);\n            mst.push({ u, v, weight });\n        }\n        // SAME set already -> adding this edge WOULD create a ", '\n    }\n    return mst;\n}\n\n// Checking "already connected?" IS checking "would this create a ', '?" - the same question.'],
     answer: 'cycle',
     tiles: ['cycle', 'tree', 'set', 'path'],
   },
